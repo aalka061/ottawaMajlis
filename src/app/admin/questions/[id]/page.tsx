@@ -77,6 +77,12 @@ export default async function AnswerQuestionPage({
     !question.notified_at &&
     question.status === "published" &&
     Boolean(question.asker_email);
+  // Their words are worth showing beside the public wording only once the two
+  // have parted: until then it is the same sentence printed twice.
+  const editedFromTheirWords =
+    Boolean(question.asker_email) &&
+    question.asked.trim().length > 0 &&
+    question.asked.trim() !== question.question.trim();
   const canWriteBack =
     Boolean(question.asker_email) &&
     (question.status === "published" || question.status === "closed");
@@ -122,18 +128,22 @@ export default async function AnswerQuestionPage({
         </span>
       </div>
 
-      {question.asker_email ? (
+      <p className="field-label mt-8">The question</p>
+      <p className="mt-2 max-w-prose border-l-2 border-brass pl-4 font-display text-2xl leading-snug whitespace-pre-line">
+        {question.question || question.asked}
+      </p>
+      {editedFromTheirWords ? (
         <>
-          <p className="field-label mt-8">As they asked it</p>
-          <p className="mt-2 max-w-prose border-l-2 border-brass pl-4 font-display text-2xl leading-snug whitespace-pre-line">
+          <p className="field-label mt-6">As they asked it</p>
+          <p className="mt-2 max-w-prose text-slate whitespace-pre-line">
             {question.asked}
           </p>
-          {question.notify ? (
-            <p className="mt-3 font-mono text-xs text-brass">
-              They asked to be told when it is answered
-            </p>
-          ) : null}
         </>
+      ) : null}
+      {question.notify ? (
+        <p className="mt-3 font-mono text-xs text-brass">
+          They asked to be told when it is answered
+        </p>
       ) : null}
 
       {confirmDelete ? (
