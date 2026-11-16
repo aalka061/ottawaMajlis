@@ -56,6 +56,10 @@ export function SiteFooter() {
           .
         </p>
         <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-slate uppercase">
+          <Link href="/weekly" className="hover:text-madder">
+            Weekly majlis
+          </Link>
+          <span className="px-2 text-line">·</span>
           <Link href="/questions" className="hover:text-madder">
             Questions
           </Link>

@@ -3,7 +3,7 @@ import { isSupabaseConfigured, supabase } from "./supabase";
 import { SEED_PROGRAMS } from "./seed";
 import { ANSWER_BUCKET } from "./audio";
 import { sumAmounts } from "./money";
-import { DEFAULT_SETTINGS } from "./types";
+import { DEFAULT_SETTINGS, DEFAULT_WEEKLY } from "./types";
 import type {
   Payment,
   Program,
@@ -11,6 +11,8 @@ import type {
   Registration,
   RegistrationStatus,
   Settings,
+  WeeklyBook,
+  WeeklyMajlis,
 } from "./types";
 
 export async function getPrograms(): Promise<Program[]> {
@@ -543,5 +545,71 @@ export async function signAnswerUpload(
 /** Takes a recording out of the bucket. Only ever one of our own paths. */
 export async function deleteAnswerRecording(path: string) {
   const { error } = await supabase().storage.from(ANSWER_BUCKET).remove([path]);
+  if (error) throw new Error(error.message);
+}
+
+/**
+ * What the weekly majlis is and when it meets. Falls back to the defaults
+ * rather than throwing, like `getSettings`, so /weekly still reads until the
+ * migration has been run.
+ */
+export async function getWeekly(): Promise<WeeklyMajlis> {
+  if (!isSupabaseConfigured) return DEFAULT_WEEKLY;
+  const { data, error } = await supabase()
+    .from("weekly_majlis")
+    .select("about, meets, location, updated_at")
+    .maybeSingle();
+  if (error || !data) return DEFAULT_WEEKLY;
+  return {
+    about: data.about || DEFAULT_WEEKLY.about,
+    meets: data.meets ?? "",
+    location: data.location ?? "",
+    updated_at: data.updated_at ?? null,
+  };
+}
+
+export async function setWeekly(
+  fields: Pick<WeeklyMajlis, "about" | "meets" | "location">,
+) {
+  const { error } = await supabase()
+    .from("weekly_majlis")
+    .upsert({ id: true, ...fields, updated_at: new Date().toISOString() });
+  if (error) throw new Error(error.message);
+}
+
+/**
+ * Every book, the ones being read first. Forgiving on read for the public
+ * page; the register passes `strict` so a missing table is said out loud.
+ */
+export async function listWeeklyBooks(strict = false): Promise<WeeklyBook[]> {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await supabase()
+    .from("weekly_books")
+    .select("*")
+    .order("status", { ascending: false }) // "reading" before "finished"
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) {
+    if (strict) throw new Error(error.message);
+    return [];
+  }
+  return (data ?? []) as WeeklyBook[];
+}
+
+export type WeeklyBookEdit = Omit<
+  WeeklyBook,
+  "id" | "created_at" | "updated_at"
+>;
+
+export async function saveWeeklyBook(id: string | null, fields: WeeklyBookEdit) {
+  const row = { ...fields, updated_at: new Date().toISOString() };
+  const { error } = id
+    ? await supabase().from("weekly_books").update(row).eq("id", id)
+    : await supabase().from("weekly_books").insert(row);
+  if (error) throw new Error(error.message);
+}
+
+export async function deleteWeeklyBook(id: string) {
+  const { error } = await supabase().from("weekly_books").delete().eq("id", id);
   if (error) throw new Error(error.message);
 }

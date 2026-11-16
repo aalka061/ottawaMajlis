@@ -15,6 +15,7 @@ import {
   deletePayment,
   deleteQuestion,
   deleteRegistration,
+  deleteWeeklyBook,
   getProgramById,
   getQuestionById,
   getRegistrationById,
@@ -33,6 +34,8 @@ import {
   setQuestionsOpen,
   signAnswerUpload,
   setRegistrationStatus,
+  setWeekly,
+  saveWeeklyBook,
   totalsByRegistration,
   type ProgramEdit,
 } from "@/lib/data";
@@ -1324,4 +1327,120 @@ export async function setAsking(formData: FormData) {
 
   revalidatePath("/admin/questions");
   revalidatePath("/questions");
+}
+
+/** A link to a PDF: empty for none, otherwise an http(s) address. */
+function pdfUrl(
+  formData: FormData,
+  name: string,
+  fieldErrors: Record<string, string>,
+): string | null {
+  const value = text(formData, name) ?? "";
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol === "http:" || url.protocol === "https:") return value;
+  } catch {}
+  fieldErrors[name] = "A full link starting with https://, or empty for none.";
+  return null;
+}
+
+export async function updateWeekly(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  if (!(await isSignedIn())) redirect("/admin/login");
+
+  await setWeekly({
+    about: text(formData, "about") ?? "",
+    meets: text(formData, "meets") ?? "",
+    location: text(formData, "location") ?? "",
+  });
+
+  revalidatePath("/admin/weekly");
+  revalidatePath("/weekly");
+  return { ...EMPTY_FORM_STATE, status: "ok", message: "Saved." };
+}
+
+/** Adds a book when no id is posted, otherwise saves over that one. */
+export async function saveBook(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  if (!(await isSignedIn())) redirect("/admin/login");
+
+  const id = text(formData, "id") || null;
+  const fieldErrors: Record<string, string> = {};
+
+  const title = text(formData, "title") ?? "";
+  if (!title) fieldErrors.title = "A book needs a title.";
+
+  const pageText = text(formData, "current_page") ?? "";
+  let current_page: number | null = null;
+  if (pageText) {
+    const page = Number(pageText);
+    if (!Number.isInteger(page) || page < 1) {
+      fieldErrors.current_page = "A page number, 1 or more, or empty.";
+    } else {
+      current_page = page;
+    }
+  }
+
+  const orderText = text(formData, "sort_order") ?? "";
+  const sort_order = orderText ? Number(orderText) : 0;
+  if (!Number.isInteger(sort_order)) {
+    fieldErrors.sort_order = "A whole number.";
+  }
+
+  const startedText = text(formData, "started_on") ?? "";
+  let started_on: string | null = null;
+  if (startedText) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(startedText)) started_on = startedText;
+    else fieldErrors.started_on = "A date, or empty if unknown.";
+  }
+
+  const arabic_pdf_url = pdfUrl(formData, "arabic_pdf_url", fieldErrors);
+  const english_pdf_url = pdfUrl(formData, "english_pdf_url", fieldErrors);
+  const status = text(formData, "status") === "finished" ? "finished" : "reading";
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return {
+      status: "error",
+      message: "Nothing was saved. Look at the fields marked below.",
+      fieldErrors,
+    };
+  }
+
+  await saveWeeklyBook(id, {
+    title,
+    title_ar: textOrNull(formData, "title_ar") ?? null,
+    author: textOrNull(formData, "author") ?? null,
+    current_page,
+    page_note: textOrNull(formData, "page_note") ?? null,
+    summary: textOrNull(formData, "summary") ?? null,
+    started_on,
+    arabic_pdf_url,
+    english_pdf_url,
+    status,
+    sort_order,
+  });
+
+  revalidatePath("/admin/weekly");
+  revalidatePath("/weekly");
+  return {
+    ...EMPTY_FORM_STATE,
+    status: "ok",
+    message: id ? "Saved. The page is showing it now." : "Added.",
+  };
+}
+
+export async function removeBook(formData: FormData) {
+  if (!(await isSignedIn())) redirect("/admin/login");
+
+  const id = String(formData.get("id") ?? "");
+  if (id) await deleteWeeklyBook(id);
+
+  revalidatePath("/admin/weekly");
+  revalidatePath("/weekly");
+  redirect("/admin/weekly");
 }
