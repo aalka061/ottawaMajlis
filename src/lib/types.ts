@@ -257,3 +257,45 @@ export type Settings = {
 
 /** What the site runs on before anybody has said otherwise. */
 export const DEFAULT_SETTINGS: Settings = { questions_open: true };
+
+/**
+ * The weekly majlis: the standing gathering beside the termly programs. One
+ * row, like settings, saying what it is and when it meets.
+ */
+export type WeeklyMajlis = {
+  about: string;
+  meets: string;
+  location: string;
+  updated_at: string | null;
+};
+
+export const DEFAULT_WEEKLY: WeeklyMajlis = {
+  about:
+    "Once a week we sit together and read from a classical text, a few pages at a time, with explanation and room for questions. Anyone is welcome to come and listen, whether or not they are registered in a program.",
+  meets: "",
+  location: "",
+  updated_at: null,
+};
+
+export type WeeklyBookStatus = "reading" | "finished";
+
+/** A book read in the weekly majlis, and where the reading has got to. */
+export type WeeklyBook = {
+  id: string;
+  title: string;
+  title_ar: string | null;
+  author: string | null;
+  /** Where the reading picks up next. */
+  current_page: number | null;
+  page_note: string | null;
+  /** What the book is about, in a few sentences. */
+  summary: string | null;
+  /** The day we began reading it, as YYYY-MM-DD. */
+  started_on: string | null;
+  arabic_pdf_url: string | null;
+  english_pdf_url: string | null;
+  status: WeeklyBookStatus;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};

@@ -229,6 +229,9 @@ export default async function AdminPage({ searchParams }: Params) {
           <Link href="/admin/questions" className="btn btn-quiet">
             Questions{unanswered > 0 ? ` (${unanswered})` : ""}
           </Link>
+          <Link href="/admin/weekly" className="btn btn-quiet">
+            Weekly majlis
+          </Link>
           <Link href="/admin/export" className="btn btn-quiet">
             Export CSV
           </Link>
