@@ -4,8 +4,9 @@ import { CONTACT_EMAIL } from "@/lib/site";
 export type NavLink = { href: string; label: string };
 
 /**
- * The page is about the program, so the header leads with the program and
- * keeps Ottawa Majless to a small mark on the left: the house, not the subject.
+ * Ottawa Majless as a small mark on the left, the page's own links on the
+ * right. On a program page the program is the subject and the house stays
+ * in the margin; on the front page the mark leads to the same place.
  */
 export function SiteHeader({ links = [] }: { links?: NavLink[] }) {
   return (
@@ -58,6 +59,10 @@ export function SiteFooter() {
         <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-slate uppercase">
           <Link href="/weekly" className="hover:text-madder">
             Weekly majlis
+          </Link>
+          <span className="px-2 text-line">·</span>
+          <Link href="/monthly" className="hover:text-madder">
+            Monthly gathering
           </Link>
           <span className="px-2 text-line">·</span>
           <Link href="/questions" className="hover:text-madder">

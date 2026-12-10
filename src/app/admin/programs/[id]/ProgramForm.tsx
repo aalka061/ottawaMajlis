@@ -179,6 +179,18 @@ export function ProgramForm({ program }: { program: Program }) {
           />
         </Field>
         <Field
+          name="level_note"
+          label="Level"
+          hint="How much prior study it assumes, e.g. Introductory. No prior study required. Leave it empty to drop the row."
+        >
+          <input
+            id="level_note"
+            name="level_note"
+            defaultValue={program.level_note}
+            className="field-input"
+          />
+        </Field>
+        <Field
           name="fee_note"
           label="Fee"
           hint='The amount only, e.g. $150 for the whole course (2 months). The page supplies "by Interac e-transfer to…" around it, so leave the method out.'

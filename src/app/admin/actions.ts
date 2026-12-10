@@ -819,6 +819,7 @@ export async function updateProgram(
     meeting_note: text(formData, "meeting_note"),
     location: text(formData, "location"),
     audience_note: text(formData, "audience_note"),
+    level_note: text(formData, "level_note"),
     fee_note: text(formData, "fee_note"),
     fee_amount,
     materials_note: text(formData, "materials_note"),

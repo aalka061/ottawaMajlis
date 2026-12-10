@@ -132,6 +132,7 @@ export function ProgramPage({ program }: { program: Program }) {
               <dl className="divide-y divide-line border-y border-line">
                 {[
                   ["Book", program.book_note],
+                  ["Level", program.level_note],
                   ["Format", program.format_note],
                   ["When", program.meeting_note],
                   ["Where", program.location],

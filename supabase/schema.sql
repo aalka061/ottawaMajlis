@@ -19,6 +19,7 @@ create table if not exists programs (
   meeting_note text not null default '',
   location text not null default '',
   audience_note text not null default '',
+  level_note text not null default '',
   fee_note text not null default '',
   -- The fee as a number, beside the prose above. The prose is what visitors
   -- read; this is what balances are worked out from in the register. Null
