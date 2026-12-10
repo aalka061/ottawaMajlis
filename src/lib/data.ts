@@ -41,15 +41,6 @@ export async function getProgram(slug: string): Promise<Program | null> {
   return (data as Program) ?? null;
 }
 
-/**
- * The one program the site is about: whatever is open, and if nothing is,
- * the most recent one so its closing note is still readable.
- */
-export async function getFeaturedProgram(): Promise<Program | null> {
-  const programs = await getPrograms();
-  return programs.find((p) => p.status === "open") ?? programs[0] ?? null;
-}
-
 /** Every program, drafts included. For the admin register only. */
 export async function listPrograms(): Promise<Program[]> {
   if (!isSupabaseConfigured) return SEED_PROGRAMS;
@@ -92,6 +83,7 @@ export type ProgramEdit = Pick<
   | "meeting_note"
   | "location"
   | "audience_note"
+  | "level_note"
   | "fee_note"
   | "fee_amount"
   | "materials_note"

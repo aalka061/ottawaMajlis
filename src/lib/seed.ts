@@ -24,6 +24,7 @@ export const SEED_PROGRAMS: Program[] = [
       "Mid-September to mid-November 2026 · Tuesdays and Thursdays · 8:45–10:00 pm ET",
     location: "Online, plus one in-person session per month",
     audience_note: "Open to all — best suited to 16 and older",
+    level_note: "",
     fee_note: "$150 for the whole course (2 months)",
     // The same fee as a number. The line above is what the page shows; this
     // is what the register works balances out from.

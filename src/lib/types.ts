@@ -71,6 +71,12 @@ export type Program = {
   location: string;
   /** Who may come, e.g. "Open to all — recommended 16 and older". */
   audience_note: string;
+  /**
+   * How much prior study the course assumes, e.g. "Introductory. No prior
+   * study required." Its own row, apart from who may come: a student who
+   * found a course harder than expected had nowhere on the page to learn it.
+   */
+  level_note: string;
   fee_note: string;
   /**
    * The fee as a number, beside the prose above. The prose is what the site
