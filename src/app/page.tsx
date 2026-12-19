@@ -55,13 +55,13 @@ type Programme = {
  */
 const PROGRAMMES: Programme[] = [
   {
-    title: "Beginning of Guidance",
+    title: "Purification, Prayer and Fasting",
     kind: "Course",
     status: "Opens soon",
     tone: "open",
-    body: "Purification, prayer and fasting, with Shaykh Zakaria AbdilAziz. Eight sessions from 12 January to 6 February, finishing just before Ramadan. Introductory level, no prior study required.",
+    body: "Two sessions on purification, three on prayer and three on fasting, with Shaykh Zakaria AbdilAziz. From 12 January to 6 February, finishing just before Ramadan. Introductory level, no prior study required.",
     link: {
-      href: mailto("Notify me: Beginning of Guidance"),
+      href: mailto("Notify me: Purification, Prayer and Fasting"),
       label: "Notify me",
     },
   },
