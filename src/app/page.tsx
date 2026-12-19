@@ -59,7 +59,7 @@ const PROGRAMMES: Programme[] = [
     kind: "Course",
     status: "Opens soon",
     tone: "open",
-    body: "Prayer and fasting, from Imām al-Ghazālī’s Bidāyat al-Hidāya, with Shaykh Zakaria AbdilAziz. Eight sessions in January, finishing before Ramadan. Introductory level, no prior study required.",
+    body: "Purification, prayer and fasting, from Imām al-Ghazālī’s Bidāyat al-Hidāya, with Shaykh Zakaria AbdilAziz. Eight sessions from 12 January to 6 February, finishing just before Ramadan. Introductory level, no prior study required.",
     link: {
       href: mailto("Notify me: Beginning of Guidance"),
       label: "Notify me",
