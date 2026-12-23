@@ -192,12 +192,12 @@ insert into programs (
   'The Zoom link and the course materials come to you closer to 15 September.',
   20,
   'Shaykh Zakaria AbdilAziz',
-  'Shaykh Zakaria AbdilAziz heads Muraqabah’s academic vision and is a graduate of the distinguished Alimiyyah program at Dar al-Mustafa in Tarim, Yemen, where he spent nearly two decades immersed in the traditional curriculum.',
+  'Shaykh Zakaria AbdilAziz is a graduate of the distinguished Alimiyyah program at Dar al-Mustafa in Tarim, Yemen, where he spent nearly two decades immersed in the traditional curriculum.',
   '/shaykh-zakaria.webp',
   'https://www.muraqabah.ca/',
   '[
     "Graduate of the Alimiyyah program at Dar al-Mustafa, Tarim, Yemen",
-    "Nearly two decades of traditional study under eminent scholars, including Habib Umar bin Hafiz",
+    "Nearly two decades of traditional study under eminent scholars",
     "Formal authorizations (ijazat), including Hadith and Shafi’i jurisprudence"
   ]'::jsonb,
   'open',
