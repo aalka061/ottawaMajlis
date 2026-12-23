@@ -166,6 +166,7 @@ export function ProgramPage({ program }: { program: Program }) {
                 <li key={item.title}>
                   <span className="font-mono text-sm text-brass">
                     {String(i + 1).padStart(2, "0")}
+                    {item.date ? ` · ${item.date}` : null}
                   </span>
                   <h2 className="mt-2 font-display text-2xl leading-snug">
                     {item.title}

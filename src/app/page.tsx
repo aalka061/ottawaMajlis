@@ -48,22 +48,19 @@ type Programme = {
 };
 
 /**
- * What is running, written out by hand. The status labels ("Opens soon",
+ * What is running, written out by hand. The status labels ("Registration open",
  * "Ongoing", "Completed") say more than the register's draft/open/closed,
  * and the monthly gathering is not a program in the register at all.
  * Edit this list as things open and close.
  */
 const PROGRAMMES: Programme[] = [
   {
-    title: "Purification, Prayer and Fasting",
+    title: "Get Ready for Ramadan",
     kind: "Course",
-    status: "Opens soon",
+    status: "Registration open",
     tone: "open",
-    body: "Two sessions on purification, three on prayer and three on fasting, with Shaykh Zakaria AbdilAziz. From 12 January to 6 February, finishing just before Ramadan. Introductory level, no prior study required.",
-    link: {
-      href: mailto("Notify me: Purification, Prayer and Fasting"),
-      label: "Notify me",
-    },
+    body: "Purification, prayer and fasting, put right before the month begins. Eight sessions with Shaykh Zakaria AbdilAziz, Tuesdays and Thursdays at 7:30 pm ET, 12 January to 4 February. Online, plus one in person in Ottawa. $75 for the full course; places are limited.",
+    link: { href: "/ramadan", label: "Details and registration" },
   },
   {
     title: "Monthly Gathering",

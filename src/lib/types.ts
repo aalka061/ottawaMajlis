@@ -43,6 +43,8 @@ export function statusLabel(status: string): string {
 }
 
 export type ExploreItem = {
+  /** When this session is held, e.g. "Tue 12 Jan". Shown beside its number. */
+  date?: string;
   title: string;
   body: string;
   /**
