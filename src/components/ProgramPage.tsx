@@ -125,7 +125,7 @@ export function ProgramPage({ program }: { program: Program }) {
         <section id="course" className="scroll-mt-24 py-14">
           <p className="rubric">The course</p>
           <div className="mt-8 grid gap-12 md:grid-cols-[1.1fr_0.9fr]">
-            <p className="max-w-prose text-lg leading-relaxed">
+            <p className="max-w-prose whitespace-pre-line text-lg leading-relaxed">
               {program.summary}
             </p>
             <div>
