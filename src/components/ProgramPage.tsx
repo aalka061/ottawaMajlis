@@ -48,6 +48,21 @@ function siteLabel(url: string): string {
   }
 }
 
+/** Sets **anything between double asterisks** in bold, and nothing else. */
+function withBold(text: string) {
+  return text
+    .split(/\*\*(.+?)\*\*/)
+    .map((part, i) =>
+      i % 2 === 1 ? (
+        <strong key={i} className="font-semibold">
+          {part}
+        </strong>
+      ) : (
+        part
+      ),
+    );
+}
+
 /**
  * The whole site, as one page about one program. Ottawa Majless is the house
  * the program is held in, so it stays in the margins: the mark in the header
@@ -126,7 +141,7 @@ export function ProgramPage({ program }: { program: Program }) {
           <p className="rubric">The course</p>
           <div className="mt-8 grid gap-12 md:grid-cols-[1.1fr_0.9fr]">
             <p className="max-w-prose whitespace-pre-line text-lg leading-relaxed">
-              {program.summary}
+              {withBold(program.summary)}
             </p>
             <div>
               <dl className="divide-y divide-line border-y border-line">
