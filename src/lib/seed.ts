@@ -37,12 +37,12 @@ export const SEED_PROGRAMS: Program[] = [
     registration_note: null,
     teacher_name: "Shaykh Zakaria AbdilAziz",
     teacher_bio:
-      "Shaykh Zakaria AbdilAziz heads Muraqabah’s academic vision and is a graduate of the distinguished Alimiyyah program at Dar al-Mustafa in Tarim, Yemen, where he spent nearly two decades immersed in the traditional curriculum.",
+      "Shaykh Zakaria AbdilAziz is a graduate of the distinguished Alimiyyah program at Dar al-Mustafa in Tarim, Yemen, where he spent nearly two decades immersed in the traditional curriculum.",
     teacher_photo: "/shaykh-zakaria.webp",
     teacher_url: "https://www.muraqabah.ca/",
     teacher_credentials: [
       "Graduate of the Alimiyyah program at Dar al-Mustafa, Tarim, Yemen",
-      "Nearly two decades of traditional study under eminent scholars, including Habib Umar bin Hafiz",
+      "Nearly two decades of traditional study under eminent scholars",
       "Formal authorizations (ijazat), including Hadith and Shafi’i jurisprudence",
     ],
     status: "open",
