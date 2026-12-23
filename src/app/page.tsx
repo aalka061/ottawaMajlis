@@ -59,7 +59,7 @@ const PROGRAMMES: Programme[] = [
     kind: "Course",
     status: "Registration open",
     tone: "open",
-    body: "Purification, prayer and fasting, put right before the month begins. Eight sessions with Shaykh Zakaria AbdilAziz, Tuesdays and Thursdays at 7:30 pm ET, 12 January to 4 February. Online on Zoom, and one in person. $75 for the full course; places are limited.",
+    body: "Purification, prayer and fasting, put right before the month begins. Eight sessions with Shaykh Zakaria AbdilAziz, Tuesdays and Thursdays, 7:30–8:45 pm ET, 12 January to 4 February. Online on Zoom, and one in person. $75 for the full course; places are limited.",
     link: { href: "/ramadan", label: "Details and registration" },
   },
   {
