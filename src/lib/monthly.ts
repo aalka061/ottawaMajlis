@@ -10,6 +10,8 @@ export type Gathering = {
   occasion: string;
   /** What is read, e.g. al-Manẓūma al-Rajabiyya. */
   reading: string;
+  /** The text itself, to read along from. Kept in the majless R2 bucket. */
+  texts: { label: string; detail: string; url: string }[];
   dateLabel: string;
   hijriLabel: string;
   startLabel: string;
@@ -27,6 +29,18 @@ export type Gathering = {
 export const NEXT_GATHERING: Gathering = {
   occasion: "the sacred month of Rajab",
   reading: "al-Manẓūma al-Rajabiyya",
+  texts: [
+    {
+      label: "Arabic with English translation",
+      detail: "PDF, 36 pages",
+      url: "https://pub-4354503a318a48918674ba2f5dbd48ed.r2.dev/monthly/rajab-1448/rajabiyya-arabic-english.pdf",
+    },
+    {
+      label: "Arabic",
+      detail: "PDF, 24 pages",
+      url: "https://pub-4354503a318a48918674ba2f5dbd48ed.r2.dev/monthly/rajab-1448/rajabiyya-arabic.pdf",
+    },
+  ],
   dateLabel: "Saturday 26 December 2026",
   hijriLabel: "17 Rajab 1448",
   startLabel: "5:00 PM",

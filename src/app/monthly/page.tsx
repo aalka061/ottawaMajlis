@@ -80,6 +80,29 @@ export default function MonthlyPage() {
               </div>
             </div>
 
+            {next.texts.length > 0 ? (
+              <div className="mt-12">
+                <p className="field-label">Read along</p>
+                <ul className="mt-4 divide-y divide-line border-y border-line">
+                  {next.texts.map((text) => (
+                    <li key={text.url}>
+                      <a
+                        href={text.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 hover:text-madder"
+                      >
+                        <span className="underline decoration-brass underline-offset-4">
+                          {text.label} <span aria-hidden>↗</span>
+                        </span>
+                        <span className="text-sm text-slate">{text.detail}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
             {canRsvp ? (
               <p className="mt-10">
                 <a
